@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary: #0f172a;
+    --color-secondary: #3b82f6;
+    --color-neutral: #64748b;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #0f172a;
+}
+
+.dark body {
+  background: radial-gradient(circle at top right, #1e293b 0%, #020617 55%);
+  color: #e2e8f0;
+}
