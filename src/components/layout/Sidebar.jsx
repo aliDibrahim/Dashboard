@@ -1,9 +1,22 @@
-import { X } from "lucide-react";
+import { Headset, LogOut, X } from "lucide-react";
 import { SIDEBAR_ITEMS } from "../../constants/data";
 import { motion } from "framer-motion";
+import Button from "../ui/Button";
 
-const Sidebar = ({ isOpen, isDesktop, toggleSidebar }) => {
+const Sidebar = ({
+  isOpen,
+  isDesktop,
+  toggleSidebar,
+  currentPage,
+  onPageChange,
+}) => {
   const shouldShowSidebar = isDesktop || isOpen;
+  const handleItemClick = (id) => {
+    onPageChange(id);
+    if (!isDesktop) {
+      toggleSidebar();
+    }
+  };
 
   return (
     <>
@@ -39,10 +52,10 @@ const Sidebar = ({ isOpen, isDesktop, toggleSidebar }) => {
           <div className="p-6 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
             <div>
               <h1 className="text-xl font-bold text-primary dark:text-white">
-                DataPulse
+                Dashboard
               </h1>
               <p className="text-xs text-neutral dark:text-slate-400 tracking-wide">
-                ENTERPRISE TIER
+                Analytics & Insights
               </p>
             </div>
             <button
@@ -55,30 +68,30 @@ const Sidebar = ({ isOpen, isDesktop, toggleSidebar }) => {
           </div>
 
           {/* Menu */}
-          <nav className="p-4 space-y-2">
+          <nav className="space-y-2 mt-4 overflow-x-hidden">
             {SIDEBAR_ITEMS.map((item, index) => {
               const Icon = item.icon;
               return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  <SidebarItem icon={<Icon size={18} />} label={item.label} active={index === 0} />
-                </motion.div>
+                <div key={item.id}>
+                  <SidebarItem
+                    icon={<Icon size={18} />}
+                    label={item.label}
+                    active={currentPage === item.id}
+                    onClick={() => handleItemClick(item.id)}
+                  />
+                </div>
               );
             })}
           </nav>
         </div>
 
         {/* Bottom Section */}
-        <div className="p-4">
+        <div className="p-6 border-t border-gray-200 dark:border-slate-800">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-linear-to-r from-secondary/30 to-secondary/10 dark:from-secondary/20 dark:to-secondary/5 p-4 rounded-xl"
+            className="bg-linear-to-r from-secondary/30 to-secondary/10 dark:from-secondary/20 dark:to-secondary/5 p-4 rounded-sm"
           >
             <p className="text-sm font-semibold text-primary dark:text-white">
               Upgrade Plan
@@ -86,18 +99,24 @@ const Sidebar = ({ isOpen, isDesktop, toggleSidebar }) => {
             <p className="text-xs text-neutral mb-3">
               Unlock advanced analytics and seats.
             </p>
-            <button className="w-full bg-linear-to-r from-secondary to-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:shadow-lg transition-all duration-300">
-              Upgrade Now
-            </button>
+            <Button className="w-full"> Save Preferences</Button>
           </motion.div>
 
           <div className="mt-4 text-sm text-neutral dark:text-slate-400 space-y-3">
-            <button className="w-full text-left hover:text-primary dark:hover:text-white transition">
+            <motion.button
+              whileHover={{ x: 4 }}
+              className="w-full text-left hover:text-primary dark:hover:text-white transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Headset size={16} />
               Support
-            </button>
-            <button className="w-full text-left hover:text-primary dark:hover:text-white transition">
+            </motion.button>
+            <motion.button
+              whileHover={{ x: 4 }}
+              className="w-full text-left hover:text-primary dark:hover:text-white transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <LogOut size={16} />
               Logout
-            </button>
+            </motion.button>
           </div>
         </div>
       </motion.div>
@@ -105,24 +124,26 @@ const Sidebar = ({ isOpen, isDesktop, toggleSidebar }) => {
   );
 };
 
-const SidebarItem = ({ icon, label, active }) => {
+const SidebarItem = ({ icon, label, active, onClick }) => {
   return (
-    <motion.div
+    <motion.button
       whileHover={{ x: 4 }}
-      whileTap={{ scale: 0.98 }}
+      onClick={onClick}
       className={`
-        flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer
+        w-full flex items-center gap-3 px-6 py-2.5  cursor-pointer
         transition-all duration-300
+    
+       hover:shadow-[-8px_0_0_0_black] dark:hover:shadow-[-8px_0_0_0_white]
         ${
           active
             ? "bg-secondary/10 dark:bg-secondary/20 text-secondary font-semibold"
-            : "text-neutral hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary"
+            : "text-neutral hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-white"
         }
       `}
     >
       {icon}
       <span>{label}</span>
-    </motion.div>
+    </motion.button>
   );
 };
 

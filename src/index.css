@@ -2,9 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --color-primary: #0f172a;
-    --color-secondary: #3b82f6;
-    --color-neutral: #64748b;
+  --color-primary: #0f172a;
+  --color-secondary: #3b82f6;
+  --color-neutral: #64748b;
 }
 
 body {

@@ -15,7 +15,7 @@ const Badge = ({ status }) => {
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.05 }}
       className={`
-        inline-block px-3 py-1 rounded-full text-xs font-semibold
+        inline-block w-24 text-center py-1 rounded-full text-xs font-semibold
         transition-all duration-300
         ${styles[status]}
       `}

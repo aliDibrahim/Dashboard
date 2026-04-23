@@ -4,11 +4,9 @@ import { motion } from "framer-motion";
 const StatsCard = ({ title, value, change, isPositive, icon }) => {
   return (
     <motion.div
-      whileHover={{ y: -4, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)" }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-slate-800 hover:shadow-md transition-all duration-300"
+      className="bg-white dark:bg-slate-900 p-6 rounded-md shadow-sm border border-gray-200 dark:border-slate-800 "
     >
       {/* Top */}
       <div className="flex items-center justify-between mb-4">
@@ -57,12 +55,12 @@ const StatsCard = ({ title, value, change, isPositive, icon }) => {
       </motion.div>
 
       {/* Progress bar */}
-      <div className="mt-4 h-2 bg-gray-200 dark:bg-slate-800 rounded-full overflow-hidden">
+      <div className="mt-4 h-1 bg-gray-200 dark:bg-slate-800 rounded-sm overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: "66%" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="h-full bg-linear-to-r from-secondary to-blue-400 rounded-full"
+          className="h-full bg-linear-to-r from-secondary to-blue-600 rounded-sm "
         />
       </div>
     </motion.div>

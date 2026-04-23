@@ -1,4 +1,3 @@
-import Layout from "../components/layout/Layout";
 import StatsCard from "../components/dashboard/StatsCard";
 import RevenueChart from "../components/dashboard/RevenueChart";
 import SalesChart from "../components/dashboard/SalesChart";
@@ -28,7 +27,7 @@ const Dashboard = () => {
   };
 
   return (
-    <Layout>
+    <>
       {/* Page Title */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -101,7 +100,7 @@ const Dashboard = () => {
           <ActivityFeed />
         </div>
       </motion.div>
-    </Layout>
+    </>
   );
 };
 

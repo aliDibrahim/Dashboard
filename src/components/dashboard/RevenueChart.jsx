@@ -24,7 +24,7 @@ const RevenueChart = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm"
+      className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-md border border-gray-200 dark:border-slate-800 shadow-sm"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
@@ -45,7 +45,7 @@ const RevenueChart = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setFilter(option)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
                 filter === option
                   ? "bg-linear-to-r from-secondary to-blue-600 text-white shadow-md"
                   : "bg-gray-100 dark:bg-slate-800 text-neutral dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-slate-700"

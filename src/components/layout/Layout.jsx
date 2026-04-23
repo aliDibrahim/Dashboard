@@ -3,9 +3,9 @@ import Navbar from "./Navbar";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const Layout = ({ children }) => {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    window.matchMedia("(min-width: 1024px)").matches,
+const Layout = ({ children, currentPage, onPageChange }) => {
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia("(min-width: 1024px)").matches,
   );
   const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
 
@@ -35,16 +35,14 @@ const Layout = ({ children }) => {
         isOpen={sidebarOpen}
         isDesktop={isDesktop}
         toggleSidebar={toggleSidebar}
+        currentPage={currentPage}
+        onPageChange={onPageChange}
       />
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Navbar */}
-        <Navbar
-          toggleSidebar={toggleSidebar}
-          isDesktop={isDesktop}
-          sidebarOpen={sidebarOpen}
-        />
+        <Navbar toggleSidebar={toggleSidebar} isDesktop={isDesktop} />
 
         {/* Page Content */}
         <motion.main

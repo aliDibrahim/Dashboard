@@ -8,7 +8,7 @@ const SalesChart = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: 0.1 }}
-      className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm"
+      className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-md border border-gray-200 dark:border-slate-800 shadow-sm"
     >
       {/* Header */}
       <div className="mb-6">
@@ -59,14 +59,16 @@ const SalesChart = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="grid grid-cols-3 gap-2 mt-6 pt-6 border-t border-gray-200 dark:border-slate-800"
+        className="grid grid-cols-3 gap-2 mt-6 pt-6 border-t border-gray-200 dark:border-slate-800 "
       >
         {SALES_DATA.map((item, index) => (
           <div key={index} className="flex items-center gap-2">
-            <div
-              className="w-3 h-3 rounded-full"
-              style={{ backgroundColor: SALES_COLORS[index] }}
-            />
+            <div className="p-1 bg-gray-200 dark:bg-slate-700 rounded-full">
+              <span
+                className="w-3 h-3 rounded-full block "
+                style={{ backgroundColor: SALES_COLORS[index] }}
+              />
+            </div>
             <span className="text-xs text-neutral dark:text-gray-400">
               {item.name}
             </span>

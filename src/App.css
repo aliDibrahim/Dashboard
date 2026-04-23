@@ -16,7 +16,7 @@ html {
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
-  transition: background 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -76,8 +76,7 @@ html {
 
 /* Focus visible styling for better accessibility */
 *:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
+  outline: 1px solid #3b82f6;
 }
 
 /* Smooth transitions for theme-aware surfaces */
@@ -92,6 +91,8 @@ div {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
+
+/* Optimize animations for mobile */
 
 /* Disable transition for transforms */
 *:where(:not(:focus-visible)) {
