@@ -85,8 +85,7 @@ button,
 input,
 textarea,
 select,
-a,
-div {
+a {
   transition-property: background-color, border-color, color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
@@ -114,4 +113,31 @@ button {
     background-color 150ms ease,
     color 150ms ease,
     border-color 150ms ease;
+}
+
+.sidebar-shell {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  .sidebar-shell {
+    contain: layout paint;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

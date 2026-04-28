@@ -26,20 +26,21 @@ const Sidebar = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
           onClick={toggleSidebar}
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/45 lg:hidden"
         />
       )}
 
       {/* Sidebar */}
       <motion.div
         initial={false}
-        animate={{ x: shouldShowSidebar ? 0 : -256 }}
-        transition={{ duration: 0.3 }}
+        animate={{ x: shouldShowSidebar ? 0 : "-100%" }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className={`
-          fixed lg:static z-50 lg:z-0
+          sidebar-shell fixed lg:static z-50 lg:z-0
           h-screen w-64
-          bg-white/95 dark:bg-slate-900/95 backdrop-blur
+          bg-white dark:bg-slate-900 lg:bg-white/95 lg:dark:bg-slate-900/95 lg:backdrop-blur
           border-r border-gray-200 dark:border-slate-800
           flex flex-col justify-between
           overflow-y-auto
@@ -60,7 +61,7 @@ const Sidebar = ({
             </div>
             <button
               onClick={toggleSidebar}
-              className="lg:hidden text-neutral hover:text-primary transition"
+              className="lg:hidden text-neutral hover:text-primary dark:hover:text-white cursor-pointer duration-300"
               aria-label="Close sidebar"
             >
               <X size={20} />
@@ -131,7 +132,7 @@ const SidebarItem = ({ icon, label, active, onClick }) => {
       onClick={onClick}
       className={`
         w-full flex items-center gap-3 px-6 py-2.5  cursor-pointer
-        transition-all duration-300
+        transition-[background-color,color,box-shadow] duration-200
     
        hover:shadow-[-8px_0_0_0_black] dark:hover:shadow-[-8px_0_0_0_white]
         ${

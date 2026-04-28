@@ -33,28 +33,24 @@ const TransactionsTable = () => {
         <table className="w-full">
           <thead>
             <tr className="text-left text-sm text-neutral dark:text-gray-400 border-b border-gray-200 dark:border-slate-800">
-              <th className="pb-4 font-semibold">ID</th>
-              <th className="pb-4 font-semibold">Customer</th>
-              <th className="pb-4 font-semibold">Amount</th>
-              <th className="pb-4 font-semibold">Status</th>
+              <th className="pb-4 px-4 font-semibold">ID</th>
+              <th className="pb-4 px-4 font-semibold">Customer</th>
+              <th className="pb-4 px-4 font-semibold">Amount</th>
+              <th className="pb-4 px-4 font-semibold">Status</th>
             </tr>
           </thead>
 
           <tbody>
             {TRANSACTIONS.map((transaction, index) => (
-              <motion.tr
+              <tr
                 key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ backgroundColor: "rgba(59, 130, 246, 0.05)" }}
-                className="border-b border-gray-200 dark:border-slate-800 last:border-none transition-colors"
+                className="border-b border-gray-200 dark:border-slate-800 last:border-none transition-colors duration-300 hover:bg-gray-50 dark:hover:bg-slate-800 "
               >
-                <td className="py-4 font-medium text-primary dark:text-white">
+                <td className="p-4 font-medium text-primary dark:text-white">
                   {transaction.id}
                 </td>
 
-                <td className="py-4 text-neutral dark:text-gray-300">
+                <td className="p-4 text-neutral dark:text-gray-300">
                   {transaction.customer}
                 </td>
 
@@ -62,10 +58,10 @@ const TransactionsTable = () => {
                   {transaction.amount}
                 </td>
 
-                <td className="py-4">
+                <td className="p-4">
                   <Badge status={transaction.status} />
                 </td>
-              </motion.tr>
+              </tr>
             ))}
           </tbody>
         </table>

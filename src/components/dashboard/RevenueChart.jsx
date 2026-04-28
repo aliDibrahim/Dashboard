@@ -15,7 +15,7 @@ const RevenueChart = () => {
   const [filter, setFilter] = useState("month");
   const { darkMode } = useTheme();
 
-  const gridColor = darkMode ? "#334155" : "#e2e8f0";
+  const gridColor = darkMode ? "#334155" : "gray";
   const textColor = darkMode ? "#cbd5e1" : "#64748b";
   const strokeColor = darkMode ? "#60a5fa" : "#3B82F6";
 

@@ -14,7 +14,7 @@ const StatsCard = ({ title, value, change, isPositive, icon }) => {
           {title}
         </h3>
         <motion.div
-          initial={{ scale: 0.8, rotate: -10 }}
+          initial={{ scale: 0.8, rotate: -40 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 200 }}
           className="text-secondary dark:text-blue-400"

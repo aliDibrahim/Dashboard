@@ -1,16 +1,73 @@
-# React + Vite
+# Dashboard Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern admin dashboard website built with React, Vite, Tailwind CSS, and Recharts. This project includes a responsive analytics dashboard, data visualizations, navigation layout, and interactive UI components for tracking business metrics.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Clean dashboard layout with key performance cards and charts
+- Analytics page with campaign metrics, heatmaps, attention maps, and acquisition channels
+- Activity feed and transactions table for quick insights
+- Responsive sidebar navigation with page switching
+- Smooth animations using Framer Motion
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `Dashboard` — Overview of metrics, revenue chart, sales chart, transactions, and activity feed
+- `Analytics` — Campaign performance, conversion signals, audience heatmap, and traffic analysis
+- `Team` — Team or collaboration view
+- `Documents` — Document overview page
+- `Settings` — Application settings page
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Recharts
+- Lucide React icons
+- ESLint
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+Lint the project:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+- `src/` — main source files
+- `src/components/` — reusable UI components and dashboard widgets
+- `src/pages/` — page-level views for the dashboard and analytics sections
+- `src/constants/` — static data and configuration
+- `src/context/` — theme provider and global app state
+
+## Notes
+
+This repository contains the dashboard website and is configured as a private Vite application for local development and production builds.

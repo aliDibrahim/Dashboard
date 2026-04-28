@@ -15,17 +15,6 @@ const ICON_COMPONENTS = {
 };
 
 const Dashboard = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
   return (
     <>
       {/* Page Title */}
@@ -45,7 +34,6 @@ const Dashboard = () => {
 
       {/* Stats Cards */}
       <motion.div
-        variants={containerVariants}
         initial="hidden"
         animate="visible"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8"
@@ -72,7 +60,7 @@ const Dashboard = () => {
         transition={{ delay: 0.5 }}
         className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-8"
       >
-        {/* Revenue Chart - Left (big) */}
+        {/* Revenue Chart - Left */}
         <div className="lg:col-span-2">
           <RevenueChart />
         </div>
